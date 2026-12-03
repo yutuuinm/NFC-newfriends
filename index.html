@@ -33,6 +33,11 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-account" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 21c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
 </svg>
 
 <!-- 背景光晕 -->
@@ -89,7 +94,7 @@
       </div>
 
       <button class="btn btn-primary btn-lg" id="btnEnterDemo2">开启探索 <span class="btn-arrow">→</span></button>
-      <button class="btn btn-text" id="btnOpenMyCard">我有卡片 · 管理我的主页</button>
+      <button class="btn btn-secondary" id="btnOpenAuth"><svg><use href="#i-account"/></svg> <span id="authBtnText">登录 / 注册 · 管理我的主页</span></button>
 
       <div class="live-indicator"><span class="live-dot"></span><span id="liveText">云端已连接</span></div>
     </section>
@@ -105,7 +110,7 @@
           <div class="avatar-ring"><div class="profile-avatar" id="profileAvatar">🦊</div></div>
           <div class="profile-id-block">
             <h2 id="profileName">星野 Aeru</h2>
-            <span class="profile-id" id="profileId">NO.0024</span>
+            <span class="profile-id" id="profileId">LINKAURA USER</span>
           </div>
         </div>
         <p class="profile-bio" id="profileBio"></p>
@@ -135,6 +140,11 @@
       <div class="profile-actions">
         <button class="btn btn-primary btn-lg" id="btnTapHello"><svg><use href="#i-hand"/></svg> 碰一下，打个招呼</button>
         <button class="btn btn-secondary" id="btnEditProfile"><svg><use href="#i-pen"/></svg> 编辑我的资料</button>
+        <div class="account-bar" id="accountBar">
+          <span class="account-bar-icon"><svg><use href="#i-account"/></svg></span>
+          <span class="account-bar-text" id="accountBarText">登录后可编辑自己的资料</span>
+          <button class="account-bar-btn" id="accountBarBtn">登录</button>
+        </div>
       </div>
     </section>
 
@@ -257,45 +267,101 @@
           <label for="editSchedule">漫展日程 <span class="label-hint">每行：时间 安排</span></label>
           <textarea id="editSchedule" rows="3" placeholder="10:00 开场逛摊"></textarea>
         </div>
-        <div class="edit-token-note"><svg><use href="#i-lock"/></svg><span>保存需要卡片编辑令牌，仅卡片持有者可修改</span></div>
+        <div class="edit-token-note"><svg><use href="#i-lock"/></svg><span>只有你能修改自己的资料，其他访客无法编辑</span></div>
         <button class="btn btn-primary btn-lg" id="btnSaveProfile"><svg><use href="#i-check"/></svg> 保存到云端</button>
       </div>
     </section>
 
-    <!-- ============ 我的卡片 ============ -->
-    <section class="page" id="page-mycard">
+    <!-- ============ 账号中心 ============ -->
+    <section class="page" id="page-account">
       <div class="page-head">
-        <span class="page-head-icon"><svg><use href="#i-card"/></svg></span>
-        <h2>我的卡片</h2>
-        <p>绑定卡片编号与编辑令牌<br>即可在任何设备上管理你的主页</p>
+        <span class="page-head-icon"><svg><use href="#i-account"/></svg></span>
+        <h2>账号中心</h2>
+        <p>用昵称和密码登录<br>管理你自己的卡片资料</p>
       </div>
 
-      <div class="edit-card">
-        <div class="form-group">
-          <label for="cardIdInput">卡片编号</label>
-          <input type="text" id="cardIdInput" placeholder="例如 0024" maxlength="12">
-        </div>
-        <div class="form-group">
-          <label for="cardTokenInput">编辑令牌</label>
-          <input type="password" id="cardTokenInput" placeholder="卡片持有者令牌">
-        </div>
-        <button class="btn btn-primary btn-lg" id="btnBindCard"><svg><use href="#i-lock"/></svg> 绑定卡片</button>
+      <div class="account-hero" id="accountHero">
+        <div class="account-hero-avatar" id="accountAvatar">🌟</div>
+        <div class="account-hero-name" id="accountName">未登录</div>
+        <div class="account-hero-role" id="accountRole">登录后管理你的主页</div>
       </div>
 
-      <div class="demo-hint">
-        <div class="demo-hint-title">🎁 Demo 体验卡片</div>
-        <p>以下卡片已开放编辑权限，可直接绑定体验：</p>
-        <div class="demo-card-list" id="demoCardList"></div>
+      <div class="account-menu" id="accountMenuGuest">
+        <button class="menu-item" id="menuLogin"><span class="menu-icon"><svg><use href="#i-account"/></svg></span><span class="menu-text">登录 / 注册</span><span class="menu-arrow">›</span></button>
       </div>
 
-      <div class="section" id="myCardsSection">
-        <div class="section-head"><span class="section-bar"></span><h3>已绑定的卡片</h3></div>
-        <div class="bound-list" id="boundList"></div>
+      <div class="account-menu" id="accountMenuUser" style="display:none">
+        <button class="menu-item" id="menuEditMy"><span class="menu-icon"><svg><use href="#i-pen"/></svg></span><span class="menu-text">编辑我的资料</span><span class="menu-arrow">›</span></button>
+        <button class="menu-item" id="menuViewMy"><span class="menu-icon"><svg><use href="#i-eye"/></svg></span><span class="menu-text">查看我的主页</span><span class="menu-arrow">›</span></button>
+        <button class="menu-item admin-only" id="menuAdmin" style="display:none"><span class="menu-icon crown"><svg><use href="#i-crown"/></svg></span><span class="menu-text">管理员后台</span><span class="menu-badge">ADMIN</span><span class="menu-arrow">›</span></button>
+        <button class="menu-item logout" id="menuLogout"><span class="menu-icon"><svg><use href="#i-logout"/></svg></span><span class="menu-text">退出登录</span><span class="menu-arrow">›</span></button>
+      </div>
+
+      <div class="privacy-note">
+        <svg><use href="#i-lock"/></svg>
+        <span>你的 NFC 卡片编号不会显示在应用里，仅管理员后台可见，用于制作实体卡。</span>
+      </div>
+    </section>
+
+    <!-- ============ 管理员后台 ============ -->
+    <section class="page" id="page-admin">
+      <div class="admin-head">
+        <div class="admin-head-icon"><svg><use href="#i-crown"/></svg></div>
+        <div><h2>管理员后台</h2><p>卡片管理与 NFC 码</p></div>
+      </div>
+
+      <div class="admin-stats">
+        <div class="admin-stat"><div class="as-num" id="adminCardCount">0</div><div class="as-label">卡片总数</div></div>
+        <div class="admin-stat"><div class="as-num" id="adminUserCount">0</div><div class="as-label">注册用户</div></div>
+        <div class="admin-stat"><div class="as-num" id="adminBottleCount">0</div><div class="as-label">漂流瓶</div></div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="cards">卡片管理</button>
+        <button class="admin-tab" data-tab="accounts">账号列表</button>
+      </div>
+
+      <div class="admin-panel" id="adminPanelCards">
+        <div class="admin-tip"><svg><use href="#i-eye"/></svg> 下方 NFC 码仅管理员可见，点「复制」即可用于写入实体卡</div>
+        <div class="admin-card-list" id="adminCardList"></div>
+      </div>
+
+      <div class="admin-panel" id="adminPanelAccounts" style="display:none">
+        <div class="admin-account-list" id="adminAccountList"></div>
       </div>
 
       <div class="nfc-guide">
-        <div class="nfc-guide-title"><svg><use href="#i-card"/></svg> 如何写卡</div>
-        <p>用安卓手机安装「NFC Tools」，写入网址：<code id="guideUrl">https://你的域名/?id=0024</code>，把编号换成你的卡片编号即可。</p>
+        <div class="nfc-guide-title"><svg><use href="#i-card"/></svg> 写卡格式</div>
+        <p>用安卓「NFC Tools」把下面链接写入卡片，手机碰卡即打开对应主页：</p>
+        <code id="guideUrl">https://你的域名/?id=卡片码</code>
+      </div>
+    </section>
+
+    <!-- ============ 管理员编辑卡片 ============ -->
+    <section class="page" id="page-admin-edit">
+      <div class="page-head compact">
+        <span class="page-head-icon"><svg><use href="#i-pen"/></svg></span>
+        <h2>编辑卡片</h2>
+        <p id="adminEditHint">管理员可编辑任意卡片</p>
+      </div>
+      <div class="edit-card">
+        <div class="nfc-code-box">
+          <span>NFC 码</span>
+          <code id="adminEditCardId">—</code>
+          <button class="mini-copy" id="btnCopyEditCode"><svg><use href="#i-copy"/></svg></button>
+        </div>
+        <div class="form-group">
+          <label>头像</label>
+          <div class="avatar-picker" id="adminAvatarPicker"></div>
+        </div>
+        <div class="form-group"><label for="adminEditName">名称</label><input type="text" id="adminEditName" maxlength="24"></div>
+        <div class="form-group"><label for="adminEditBadge">徽章</label><input type="text" id="adminEditBadge" maxlength="24" placeholder="如 EARLY ACCESS"></div>
+        <div class="form-group"><label for="adminEditBio">介绍</label><textarea id="adminEditBio" rows="3" maxlength="160"></textarea></div>
+        <div class="form-group"><label for="adminEditWaifu">本命 <span class="label-hint">逗号分隔</span></label><input type="text" id="adminEditWaifu"></div>
+        <div class="form-group"><label for="adminEditTags">标签 <span class="label-hint">逗号分隔</span></label><input type="text" id="adminEditTags"></div>
+        <div class="form-group"><label for="adminEditSocial">社交账号 <span class="label-hint">每行：平台 账号</span></label><textarea id="adminEditSocial" rows="3"></textarea></div>
+        <div class="form-group"><label for="adminEditSchedule">日程 <span class="label-hint">每行：时间 安排</span></label><textarea id="adminEditSchedule" rows="3"></textarea></div>
+        <button class="btn btn-primary btn-lg" id="btnAdminSave"><svg><use href="#i-check"/></svg> 保存修改</button>
       </div>
     </section>
 
@@ -329,6 +395,43 @@
           <button class="btn btn-secondary" data-close>取消</button>
           <button class="btn btn-primary" id="btnSendBottle">丢出去</button>
         </div>
+      </div>
+    </div>
+
+    <!-- ============ 登录/注册弹窗 ============ -->
+    <div class="modal" id="modalAuth">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <button class="sheet-close" data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+        <div class="sheet-icon"><svg><use href="#i-account"/></svg></div>
+        <h3 id="authModalTitle">登录 LinkAura</h3>
+        <p id="authModalSub">用昵称和密码管理你的卡片主页</p>
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-mode="login">登录</button>
+          <button class="auth-tab" data-mode="register">注册</button>
+        </div>
+        <div class="form-group"><label for="authNickname">昵称（账号）</label><input type="text" id="authNickname" placeholder="你的昵称，如：小桥" maxlength="20" autocomplete="username"></div>
+        <div class="form-group"><label for="authPassword">密码</label><input type="password" id="authPassword" placeholder="至少 6 位" autocomplete="current-password"></div>
+        <div class="auth-error" id="authError"></div>
+        <button class="btn btn-primary btn-lg" id="btnAuthSubmit">登录</button>
+        <p class="auth-footnote" id="authFootnote">还没有账号？点上方「注册」创建</p>
+      </div>
+    </div>
+
+    <!-- ============ 管理员验证弹窗 ============ -->
+    <div class="modal" id="modalAdminGate">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <button class="sheet-close" data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+        <div class="sheet-icon crown"><svg><use href="#i-crown"/></svg></div>
+        <h3>管理员验证</h3>
+        <p>请输入管理员账号与密码</p>
+        <div class="form-group"><label for="adminNickname">管理员昵称</label><input type="text" id="adminNickname" placeholder="管理员账号"></div>
+        <div class="form-group"><label for="adminPassword">密码</label><input type="password" id="adminPassword" placeholder="管理员密码"></div>
+        <div class="auth-error" id="adminGateError"></div>
+        <button class="btn btn-primary btn-lg" id="btnAdminGateSubmit">进入后台</button>
       </div>
     </div>
 
