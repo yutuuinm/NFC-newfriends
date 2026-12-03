@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LinkAura · NFC 卡片写入指南</title>
+<title>LinkAura · NFC 卡片写入与管理指南</title>
 <style>
-  :root { --bg:#0a0a12; --card:#161026; --primary:#ff6b9d; --secondary:#a855f7; --accent:#00d2ff; --text:#f0f0f5; --dim:#a0a0b8; --border:rgba(255,255,255,0.1); }
+  :root { --bg:#0a0a12; --card:#161026; --primary:#ff6b9d; --secondary:#a855f7; --accent:#00d2ff; --gold:#f8b500; --text:#f0f0f5; --dim:#a0a0b8; --border:rgba(255,255,255,0.1); }
   * { margin:0; padding:0; box-sizing:border-box; }
   body { font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
   .wrap { max-width:800px; margin:0 auto; padding:40px 24px 80px; }
@@ -23,6 +23,7 @@
   .code { background:#0d0d16; border:1px solid var(--border); border-radius:8px; padding:12px 16px; font-family:monospace; font-size:13px; color:var(--accent); word-break:break-all; margin:10px 0; }
   .tip { background:rgba(0,210,255,0.08); border-left:3px solid var(--accent); padding:12px 16px; border-radius:0 8px 8px 0; font-size:13px; color:#b8e8f5; margin:16px 0; }
   .warn { background:rgba(248,181,0,0.08); border-left:3px solid #f8b500; padding:12px 16px; border-radius:0 8px 8px 0; font-size:13px; color:#f5dca8; margin:16px 0; }
+  .danger { background:rgba(255,107,157,0.08); border-left:3px solid var(--primary); padding:12px 16px; border-radius:0 8px 8px 0; font-size:13px; color:#ffb8d0; margin:16px 0; }
   table { width:100%; border-collapse:collapse; margin:16px 0; font-size:13px; }
   th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); }
   th { color:var(--primary); font-weight:600; }
@@ -30,87 +31,96 @@
   ul { margin:10px 0 10px 20px; font-size:14px; color:#d8d8e0; }
   li { margin-bottom:6px; }
   .badge { display:inline-block; background:rgba(168,85,247,0.2); color:#d8b4fe; padding:2px 10px; border-radius:10px; font-size:11px; margin-left:8px; }
+  .secret { background:linear-gradient(135deg,rgba(248,181,0,.12),rgba(255,107,157,.08)); border:1px solid rgba(248,181,0,.25); border-radius:14px; padding:20px; margin:18px 0; }
+  .secret-title { color:var(--gold); font-weight:700; font-size:16px; margin-bottom:10px; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <h1>LinkAura · NFC 卡片写入指南</h1>
-  <p class="sub">轻量方案落地手册 · 从买卡到写卡，零基础可操作</p>
+  <h1>LinkAura · NFC 卡片写入与管理指南</h1>
+  <p class="sub">从注册账号、进入管理员后台，到写卡制卡的完整流程</p>
 
-  <h2>一、需要准备什么</h2>
+  <h2>一、先做一件事：注册你的账号</h2>
+  <div class="card">
+    <p>网站已上线：<strong>https://linkaura-nfc.app.workbuddy.host/?sharecode=GFPKNNJM2U</strong></p>
+    <div class="step"><div class="num">1</div><div class="step-body"><strong>打开网站，点「登录 / 注册 · 管理我的主页」</strong><span>或点底部「账号中心」→「登录 / 注册」</span></div></div>
+    <div class="step"><div class="num">2</div><div class="step-body"><strong>切到「注册」标签</strong><span>填昵称（就是账号）和密码（至少 6 位）</span></div></div>
+    <div class="step"><div class="num">3</div><div class="step-body"><strong>第一个注册的人自动成为管理员</strong><span>系统会分配一张 NFC 卡给你，你注册后即可进入后台</span></div></div>
+    <div class="warn">⚠️ 请务必记住你的昵称和密码。密码用 PBKDF2 加盐哈希存储，<strong>无法找回</strong>，忘记了只能由管理员在后台重置。</div>
+    <div class="tip">💡 昵称就是账号，建议用你好记的名字。管理员也有自己的卡片，同样可以编辑资料。</div>
+  </div>
+
+  <h2>二、管理员后台（隐藏入口）</h2>
+  <div class="secret">
+    <div class="secret-title">🔐 隐藏入口：连续输入 6 个「8」</div>
+    <p>在网站任意页面，用键盘快速连续按 <strong>8 8 8 8 8 8</strong> 六次（1.5 秒内每次），会弹出管理员验证框。输入管理员昵称和密码即可进入。</p>
+    <p style="margin-top:10px;font-size:12px;color:var(--dim)">如果你已登录管理员账号，直接按 6 个 8 会跳过验证直接进入后台。也可以在「账号中心」点「管理员后台」。</p>
+  </div>
+  <div class="card">
+    <p>管理员后台能做：</p>
+    <table>
+      <tr><th>功能</th><th>说明</th></tr>
+      <tr><td>卡片管理</td><td>列出所有卡片（示例卡 + 用户注册的卡），显示 NFC 码</td></tr>
+      <tr><td>复制 NFC 码</td><td>一键复制写卡链接，直接粘到 NFC Tools 里写入</td></tr>
+      <tr><td>编辑任意卡片</td><td>改名字、头像、介绍、本命、标签、社交账号、日程、徽章</td></tr>
+      <tr><td>账号列表</td><td>查看所有注册用户、注册时间、谁是管理员</td></tr>
+      <tr><td>数据概览</td><td>卡片总数、注册用户数、漂流瓶数</td></tr>
+    </table>
+    <div class="danger">🔒 NFC 码（卡片编号）只在管理员后台显示。普通用户看不到自己的码，也不显示在任何公开页面上——这是为了保护卡片编号不被随意篡改。要制作实体卡，请从管理员后台复制。</div>
+  </div>
+
+  <h2>三、普通用户能做什么</h2>
+  <div class="card">
+    <ul>
+      <li>用昵称+密码登录，编辑<strong>自己的</strong>卡片资料（无法改别人的）</li>
+      <li>查看自己的主页、碰卡打招呼、玩漂流瓶和答案之书</li>
+      <li>丢漂流瓶时会显示你的昵称（不登录则匿名）</li>
+      <li>看不到自己的 NFC 码——这是设计如此，避免混乱</li>
+    </ul>
+  </div>
+
+  <h2>四、准备 NFC 卡片</h2>
   <div class="card">
     <table>
       <tr><th>物品</th><th>推荐规格</th><th>说明</th></tr>
-      <tr><td>NFC 空白卡</td><td>NTAG213 / NTAG215</td><td>淘宝搜「NFC 空白卡」，约 1-3 元/张。NTAG213 够用（可存 137 字节 URL）</td></tr>
-      <tr><td>写入工具</td><td>带 NFC 的安卓手机</td><td>大部分安卓机支持。iPhone 不建议（无法写入，只能读）</td></tr>
-      <tr><td>写入 App</td><td>NFC Tools（免费）</td><td>安卓应用商店搜「NFC Tools」，图标是蓝色 N 标志</td></tr>
-      <tr><td>可选：批量写入</td><td>USB NFC 读写器</td><td>淘宝约 30-80 元，配合电脑软件一次性写多张，适合批量制作</td></tr>
+      <tr><td>NFC 空白卡</td><td>NTAG213 / NTAG215</td><td>淘宝搜「NFC 空白卡」，约 1-3 元/张。NTAG213 存 URL 够用</td></tr>
+      <tr><td>写入工具</td><td>带 NFC 的安卓手机</td><td>大部分安卓机支持。iPhone 不能写，只能读</td></tr>
+      <tr><td>写入 App</td><td>NFC Tools（免费）</td><td>安卓应用商店搜「NFC Tools」</td></tr>
+      <tr><td>批量写入</td><td>USB NFC 读写器</td><td>淘宝约 30-80 元，适合一次做很多张</td></tr>
     </table>
-    <div class="tip">💡 最省成本的起步方式：买 10 张 NTAG213 空白卡（约 20 元）+ 用安卓手机装 NFC Tools 免费写入，总成本不到 30 元就能开始测试。</div>
+    <div class="tip">💡 起步成本：10 张 NTAG213 空白卡（约 20 元）+ 免费 App，不到 30 元就能开始测试。</div>
   </div>
 
-  <h2>二、写入步骤（手机 App 方案）</h2>
+  <h2>五、写入步骤（手机 App 方案）</h2>
   <div class="card">
-    <div class="step"><div class="num">1</div><div class="step-body"><strong>安装 NFC Tools</strong><span>在安卓应用商店搜索并安装「NFC Tools」（开发者：wak.dev）</span></div></div>
-    <div class="step"><div class="num">2</div><div class="step-body"><strong>打开 App，选择「写入」</strong><span>底部导航栏切换到「Write / 写入」标签</span></div></div>
-    <div class="step"><div class="num">3</div><div class="step-body"><strong>添加记录</strong><span>点击「Add a record」→ 选择「URL / 网址」→ 输入你的网站地址（见下方说明）</span></div></div>
-    <div class="step"><div class="num">4</div><div class="step-body"><strong>写入卡片</strong><span>点击「Write / 写入」，把 NFC 卡贴在手机背面，听到提示音即完成</span></div></div>
-    <div class="step"><div class="num">5</div><div class="step-body"><strong>验证</strong><span>用另一台手机碰一下卡片，应该自动打开你的网站</span></div></div>
+    <div class="step"><div class="num">1</div><div class="step-body"><strong>进管理员后台，复制某张卡片的写卡链接</strong><span>格式类似：https://linkaura-nfc.app.workbuddy.host/?id=1001</span></div></div>
+    <div class="step"><div class="num">2</div><div class="step-body"><strong>打开 NFC Tools，切到「写入 / Write」</strong><span>点「Add a record」→「URL / 网址」→ 粘贴链接</span></div></div>
+    <div class="step"><div class="num">3</div><div class="step-body"><strong>点击「Write」，把卡贴在手机背面</strong><span>听到提示音即写入成功</span></div></div>
+    <div class="step"><div class="num">4</div><div class="step-body"><strong>用另一台手机碰一下验证</strong><span>应自动打开对应人物的主页</span></div></div>
+    <div class="warn">⚠️ 分享链接带 sharecode 参数（?sharecode=GFPKNNJM2U）用于打开网站，但写卡只需要用 <code>?id=卡片码</code> 部分即可——网站已做成自包含单页，不需要 sharecode 也能访问。如果写卡后打不开，把完整链接（含 sharecode）写入即可。</div>
   </div>
 
-  <h2>三、卡片 ID 与网站地址的对应</h2>
+  <h2>六、卡片视觉设计建议</h2>
   <div class="card">
-    <p>每张 NFC 卡写入的 URL 格式如下，其中 <code style="color:var(--primary)">id</code> 参数决定打开谁的主页：</p>
-    <div class="code">https://你的域名/?id=0024</div>
-    <p>目前 Demo 内置了三张示例卡片：</p>
-    <table>
-      <tr><th>卡片编号</th><th>对应角色</th><th>写入的 URL</th></tr>
-      <tr><td>0024</td><td>星野 Aeru 🦊</td><td>.../?id=0024</td></tr>
-      <tr><td>0088</td><td>喵酱 Nya 🐱</td><td>.../?id=0088</td></tr>
-      <tr><td>0137</td><td>兔子洞 🐰</td><td>.../?id=0137</td></tr>
-    </table>
-    <div class="warn">⚠️ 当前是本地原型，数据存在每台手机自己的浏览器里，还没有云端同步。所以现在碰卡片只能看到「示例主页」，暂时不能跨手机交换数据。这是下一步接入服务端要解决的问题。</div>
-  </div>
-
-  <h2>四、如何把 Demo 变成真正能访问的网站</h2>
-  <div class="card">
-    <p>现在你在电脑上打开的 Demo 只能自己看到。要让别人用手机碰到卡片就能打开，需要把网站「发布」到公网：</p>
-    <h3>方案 A：免费静态托管（推荐起步）</h3>
-    <ul>
-      <li><strong>Vercel / Netlify / Cloudflare Pages</strong>：把 index.html、style.css、app.js 三个文件上传，几分钟就能得到一个免费网址</li>
-      <li>无需备案、无需服务器，适合先跑起来测试</li>
-      <li>缺点：免费域名较长，数据仍无云端同步</li>
-    </ul>
-    <h3>方案 B：国内服务器 + 自定义域名（正式运营）</h3>
-    <ul>
-      <li>买一个域名（如 .com / .cn，约 50 元/年）</li>
-      <li>用腾讯云/阿里云的静态网站托管，或轻量云服务器</li>
-      <li>短域名印在卡片上更好看，也更专业</li>
-    </ul>
-    <div class="tip">💡 我可以直接帮你把这三个文件发布成一个在线链接，你就能立刻用手机碰卡测试了。需要的话告诉我。</div>
-  </div>
-
-  <h2>五、卡片视觉设计建议</h2>
-  <div class="card">
-    <p>NFC 卡本身也是「谷子」，设计得好大家才愿意买和收藏：</p>
     <ul>
       <li><strong>材质</strong>：PVC 卡最便宜；亚克力/镭射卡更有收藏感，成本约 3-8 元/张</li>
-      <li><strong>正面</strong>：角色形象 + 「TAP ME」提示 + 唯一编号（如 No.0024）</li>
-      <li><strong>背面</strong>：印网站短域名 + 二维码（作为 NFC 失效时的备用方案）</li>
-      <li><strong>玩法</strong>：做隐藏款（SSR 卡），比如每 50 张里藏 1 张特殊编号，碰到有特殊彩蛋</li>
+      <li><strong>正面</strong>：角色形象 + 「TAP ME」提示，编号可印但建议印昵称即可</li>
+      <li><strong>背面</strong>：印网站域名 + 二维码（NFC 失效时的备用方案）</li>
+      <li><strong>玩法</strong>：做隐藏款（SSR 卡），每 50 张藏 1 张特殊编号，碰到有彩蛋</li>
     </ul>
   </div>
 
-  <h2>六、下一步要解决的关键问题</h2>
+  <h2>七、安全与运维说明</h2>
   <div class="card">
-    <p>当前轻量原型验证了「体验层」，要真正运营还需要解决：</p>
     <ul>
-      <li><strong>数据云端化</strong>：让 A 的手机碰到 B 的卡，能看到 B 的资料、能给 B 留言——这需要后端数据库</li>
-      <li><strong>用户系统</strong>：每人一个账号，扫码后能编辑自己的资料、管理自己的卡片</li>
-      <li><strong>运营后台</strong>：你看得到有多少人买了卡、活跃度、热门功能</li>
+      <li><strong>密码</strong>：PBKDF2 25 万次迭代加盐哈希，不存明文，无法逆向</li>
+      <li><strong>会话</strong>：登录令牌存本地，服务端可随时失效；退出登录后令牌作废</li>
+      <li><strong>权限</strong>：所有账号操作走数据库端安全函数，前端无法直接读写账号表，也拿不到他人密码哈希</li>
+      <li><strong>NFC 码</strong>：只通过管理员函数返回，普通接口和前端逻辑都不会暴露</li>
+      <li><strong>数据</strong>：资料、漂流瓶、留言存 Supabase 云端，跨设备同步；遇见记录只存本机（隐私）</li>
     </ul>
-    <p>这些可以在验证玩法受欢迎后，再逐步加上。现在先用这个 Demo 去漫展测试、收集反馈，比闭门造车更重要。</p>
+    <div class="tip">💡 网站部署在 workbuddy.host 子域名。正式运营建议绑定自己的域名，卡片上印短域名更好看。需要时可让助手帮你配置。</div>
   </div>
 
 </div>
