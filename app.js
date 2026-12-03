@@ -58,25 +58,39 @@
     }, extra || {});
   }
 
+  // 带超时的网络请求：移动端网络差时避免无限等待，并给出可读的错误原因
+  async function sbFetch(url, options) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const res = await fetch(url, Object.assign({}, options, { signal: ctrl.signal }));
+      if (!res.ok) throw new Error('服务返回 ' + res.status);
+      return res;
+    } catch (e) {
+      if (e && e.name === 'AbortError') throw new Error('连接超时，无法到达服务器');
+      if (e && e.message && e.message.indexOf('服务返回') === 0) throw e;
+      throw new Error('网络不可达（' + ((e && e.name) || 'UnknownError') + '）');
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async function sbGet(table, query) {
-    const res = await fetch(API + '/' + table + '?' + query, { headers: headers() });
-    if (!res.ok) throw new Error('读取失败 ' + res.status);
+    const res = await sbFetch(API + '/' + table + '?' + query, { headers: headers() });
     return await res.json();
   }
 
   async function sbPostTable(table, body) {
-    const res = await fetch(API + '/' + table, {
+    const res = await sbFetch(API + '/' + table, {
       method: 'POST', headers: headers({ 'Prefer': 'return=representation' }), body: JSON.stringify(body)
     });
-    if (!res.ok) throw new Error('写入失败 ' + res.status);
     return await res.json();
   }
 
   async function rpc(fn, args) {
-    const res = await fetch(RPC + '/' + fn, {
+    const res = await sbFetch(RPC + '/' + fn, {
       method: 'POST', headers: headers(), body: JSON.stringify(args || {})
     });
-    if (!res.ok) throw new Error('请求失败 ' + res.status);
     return await res.json();
   }
 
@@ -232,8 +246,9 @@
       setCloudStatus(true);
     } catch (e) {
       nodes.forEach(id => $(id).classList.remove('skeleton'));
+      const reason = (e && e.message) ? e.message : '未知错误';
       $('profileName').textContent = '连接失败';
-      $('profileBio').textContent = '无法读取云端数据，请检查网络后重试。';
+      $('profileBio').textContent = reason + '\n（可切换网络或稍后重试）';
       setCloudStatus(false);
     }
   }
