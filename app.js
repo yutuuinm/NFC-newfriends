@@ -75,8 +75,12 @@
     }
   }
 
+  // GET 用 URL 参数传 apikey、零自定义头 → 属于 CORS「简单请求」，
+  // 不触发 OPTIONS 预检，手机浏览器（尤其微信/内置浏览器）兼容性最好。
   async function sbGet(table, query) {
-    const res = await sbFetch(API + '/' + table + '?' + query, { headers: headers() });
+    const sep = query.indexOf('apikey=') >= 0 ? '' : 'apikey=' + encodeURIComponent(SB_KEY) + '&';
+    const url = API + '/' + table + '?' + sep + query;
+    const res = await sbFetch(url);
     return await res.json();
   }
 
@@ -248,7 +252,7 @@
       nodes.forEach(id => $(id).classList.remove('skeleton'));
       const reason = (e && e.message) ? e.message : '未知错误';
       $('profileName').textContent = '连接失败';
-      $('profileBio').textContent = reason + '\n（可切换网络或稍后重试）';
+      $('profileBio').textContent = '[诊断v2] ' + reason + '\n（可切换网络或稍后重试）';
       setCloudStatus(false);
     }
   }
