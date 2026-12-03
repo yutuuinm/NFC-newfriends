@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.log
+.workbuddy/
+# 真实密钥配置不入库（仓库中保留占位模板）
+config.local.js
+.env
+.env.*
