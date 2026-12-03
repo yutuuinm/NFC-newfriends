@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#08070f">
+<meta name="description" content="LinkAura · NFC 漫展心跳连接，碰一下，就认识。">
+<title>LinkAura · 漫展心跳连接</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+
+<!-- SVG 图标精灵 -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" fill="currentColor"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 2h4v3l2.5 3.5V20a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V8.5L10 5V2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.5 12h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22V4.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-meet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1" opacity=".3"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 8c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 14c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6m0-1V4a1.5 1.5 0 0 1 3 0v6m0-1V5a1.5 1.5 0 0 1 3 0v7m0-1a1.5 1.5 0 0 1 3 0v5c0 4-2.5 7-7 7h-1c-3 0-4.5-1.5-6-4L3 14a1.6 1.6 0 0 1 2.5-2L8 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2 10h20" stroke="currentColor" stroke-width="1.7"/><circle cx="7" cy="15" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5c0 5-3.8 9-9 9-1.2 0-2.4-.2-3.4-.6L3 21l1.2-4.3A9 9 0 0 1 3 11.5c0-5 3.8-9 9-9s9 4 9 9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- 背景光晕 -->
+<div class="aurora" aria-hidden="true">
+  <span class="aurora-blob blob-a"></span>
+  <span class="aurora-blob blob-b"></span>
+  <span class="aurora-blob blob-c"></span>
+  <span class="grain"></span>
+</div>
+
+<div id="app">
+
+  <!-- 顶部栏 -->
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="topbarBack" aria-label="返回"><svg><use href="#i-back"/></svg></button>
+    </div>
+    <div class="topbar-title" id="topbarTitle">LinkAura</div>
+    <div class="topbar-right">
+      <button class="icon-btn" id="topbarAction" aria-label="操作"></button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ 引导页 ============ -->
+    <section class="page active" id="page-intro">
+      <div class="intro-hero">
+        <div class="hero-mark"><svg><use href="#i-spark"/></svg></div>
+        <h1 class="hero-title">Link<span>Aura</span></h1>
+        <p class="hero-sub">漫展心跳连接</p>
+        <p class="hero-tag">碰一下，就认识</p>
+      </div>
+
+      <div class="intro-stage">
+        <div class="stage-rings"><i></i><i></i><i></i></div>
+        <button class="nfc-card" id="btnEnterDemo" aria-label="进入体验">
+          <span class="card-glow"></span>
+          <span class="card-noise"></span>
+          <span class="card-top"><span class="card-brand">LinkAura</span><span class="card-nfc">◖ NFC</span></span>
+          <span class="card-avatar">🦊</span>
+          <span class="card-name">星野 Aeru</span>
+          <span class="card-divider"></span>
+          <span class="card-bottom"><span>NO.0024</span><span>TAP TO CONNECT →</span></span>
+        </button>
+        <p class="stage-hint"><span class="pulse-dot"></span> 轻触卡片 · 开启连接</p>
+      </div>
+
+      <div class="intro-features">
+        <div class="feature"><span class="feature-icon"><svg><use href="#i-meet"/></svg></span><span>遇见记录</span></div>
+        <div class="feature"><span class="feature-icon"><svg><use href="#i-bottle"/></svg></span><span>漂流瓶</span></div>
+        <div class="feature"><span class="feature-icon"><svg><use href="#i-book"/></svg></span><span>答案之书</span></div>
+        <div class="feature"><span class="feature-icon"><svg><use href="#i-target"/></svg></span><span>同好匹配</span></div>
+      </div>
+
+      <button class="btn btn-primary btn-lg" id="btnEnterDemo2">开启探索 <span class="btn-arrow">→</span></button>
+      <button class="btn btn-text" id="btnOpenMyCard">我有卡片 · 管理我的主页</button>
+
+      <div class="live-indicator"><span class="live-dot"></span><span id="liveText">云端已连接</span></div>
+    </section>
+
+    <!-- ============ 个人主页 ============ -->
+    <section class="page" id="page-profile">
+      <div class="profile-hero">
+        <div class="profile-cover">
+          <div class="cover-grid"></div>
+          <div class="cover-badge" id="profileBadge">EARLY ACCESS</div>
+        </div>
+        <div class="profile-head">
+          <div class="avatar-ring"><div class="profile-avatar" id="profileAvatar">🦊</div></div>
+          <div class="profile-id-block">
+            <h2 id="profileName">星野 Aeru</h2>
+            <span class="profile-id" id="profileId">NO.0024</span>
+          </div>
+        </div>
+        <p class="profile-bio" id="profileBio"></p>
+        <div class="profile-tags" id="profileTags"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><span class="section-bar"></span><h3>我的本命</h3></div>
+        <div class="waifu-list" id="waifuList"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><span class="section-bar"></span><h3>今日日程</h3></div>
+        <div class="timeline" id="scheduleList"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><span class="section-bar"></span><h3>找到我</h3></div>
+        <div class="social-list" id="socialList"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><span class="section-bar"></span><h3>留言墙</h3><span class="section-count" id="msgCount">0</span></div>
+        <div class="message-wall" id="messageWall"></div>
+      </div>
+
+      <div class="profile-actions">
+        <button class="btn btn-primary btn-lg" id="btnTapHello"><svg><use href="#i-hand"/></svg> 碰一下，打个招呼</button>
+        <button class="btn btn-secondary" id="btnEditProfile"><svg><use href="#i-pen"/></svg> 编辑我的资料</button>
+      </div>
+    </section>
+
+    <!-- ============ 漂流瓶 ============ -->
+    <section class="page" id="page-bottle">
+      <div class="page-head">
+        <span class="page-head-icon"><svg><use href="#i-bottle"/></svg></span>
+        <h2>漂流瓶</h2>
+        <p>写下此刻的心情，丢进漫展的海<br>看看谁会捞到你的瓶子</p>
+      </div>
+
+      <div class="bottle-stage">
+        <div class="bottle-orbit"><i></i><i></i></div>
+        <div class="bottle-glass">
+          <div class="bottle-neck"></div>
+          <div class="bottle-paper" id="bottlePreview">
+            <span class="bottle-placeholder">点下方按钮<br>写下你的漂流瓶…</span>
+          </div>
+          <div class="bottle-shine"></div>
+        </div>
+        <div class="bottle-meta" id="bottleMeta">等待拾取</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btnWriteBottle"><svg><use href="#i-pen"/></svg> 写一个</button>
+        <button class="btn btn-secondary" id="btnCatchBottle"><svg><use href="#i-wave"/></svg> 捞一个</button>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><span class="section-bar"></span><h3>海里的瓶子</h3><span class="section-count" id="bottleCount">0</span></div>
+        <div class="bottle-list" id="bottleList"></div>
+      </div>
+    </section>
+
+    <!-- ============ 答案之书 ============ -->
+    <section class="page" id="page-answers">
+      <div class="page-head">
+        <span class="page-head-icon"><svg><use href="#i-book"/></svg></span>
+        <h2>答案之书</h2>
+        <p>选择困难症救星<br>心中默念问题，然后翻开答案</p>
+      </div>
+
+      <div class="book-stage">
+        <div class="book-shadow"></div>
+        <div class="answer-book" id="answerBook">
+          <div class="book-spine"></div>
+          <div class="book-page" id="answerPage">
+            <div class="book-corner"></div>
+            <div class="book-question" id="bookQuestion">漫展答案之书</div>
+            <div class="book-ornament">✦</div>
+            <div class="book-answer" id="bookAnswer">准备好了吗？<br>点击翻开你的答案</div>
+            <div class="book-footer">· L I N K A U R A ·</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-chips" id="questionChips">
+        <button class="chip" data-q="今天该去哪个摊位？">今天该去哪个摊位？</button>
+        <button class="chip" data-q="要不要去集邮？">要不要去集邮？</button>
+        <button class="chip" data-q="现在该吃午饭了吗？">现在该吃午饭了吗？</button>
+        <button class="chip" data-q="今天会有奇遇吗？">今天会有奇遇吗？</button>
+      </div>
+
+      <button class="btn btn-primary btn-lg" id="btnFlipAnswer"><svg><use href="#i-book"/></svg> 翻开答案</button>
+      <p class="answer-hint">每次翻开的答案都可能不同哦 ✨</p>
+    </section>
+
+    <!-- ============ 遇见记录 ============ -->
+    <section class="page" id="page-meet">
+      <div class="page-head">
+        <span class="page-head-icon"><svg><use href="#i-meet"/></svg></span>
+        <h2>遇见记录</h2>
+        <p>每一次触碰都是一次相遇<br>这是你在漫展留下的人脉轨迹</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat"><div class="stat-num" id="statTotal">0</div><div class="stat-label">今日遇见</div></div>
+        <div class="stat"><div class="stat-num" id="statMatches">0</div><div class="stat-label">同好匹配</div></div>
+        <div class="stat"><div class="stat-num" id="statMessages">0</div><div class="stat-label">收到留言</div></div>
+      </div>
+
+      <div class="meet-list" id="meetList"></div>
+      <button class="btn btn-text" id="btnClearMeets">清空本机记录</button>
+    </section>
+
+    <!-- ============ 编辑资料 ============ -->
+    <section class="page" id="page-edit">
+      <div class="page-head compact">
+        <span class="page-head-icon"><svg><use href="#i-pen"/></svg></span>
+        <h2>编辑资料</h2>
+        <p>打造你的专属卡片主页</p>
+      </div>
+
+      <div class="edit-card">
+        <div class="form-group">
+          <label>头像</label>
+          <div class="avatar-picker" id="avatarPicker"></div>
+        </div>
+        <div class="form-group">
+          <label for="editName">CN / 昵称</label>
+          <input type="text" id="editName" placeholder="你的圈名" maxlength="24">
+        </div>
+        <div class="form-group">
+          <label for="editBio">一句话介绍</label>
+          <textarea id="editBio" rows="3" placeholder="介绍一下自己吧~" maxlength="160"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="editWaifu">本命角色 <span class="label-hint">逗号分隔</span></label>
+          <input type="text" id="editWaifu" placeholder="初音未来, 雷电将军, 玛修">
+        </div>
+        <div class="form-group">
+          <label for="editTags">兴趣标签 <span class="label-hint">逗号分隔</span></label>
+          <input type="text" id="editTags" placeholder="cosplay, 谷子, 同人, 摄影">
+        </div>
+        <div class="form-group">
+          <label for="editSocial">社交账号 <span class="label-hint">每行：平台 账号</span></label>
+          <textarea id="editSocial" rows="3" placeholder="B站 星野Aeru&#10;小红书 @xxx"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="editSchedule">漫展日程 <span class="label-hint">每行：时间 安排</span></label>
+          <textarea id="editSchedule" rows="3" placeholder="10:00 开场逛摊"></textarea>
+        </div>
+        <div class="edit-token-note"><svg><use href="#i-lock"/></svg><span>保存需要卡片编辑令牌，仅卡片持有者可修改</span></div>
+        <button class="btn btn-primary btn-lg" id="btnSaveProfile"><svg><use href="#i-check"/></svg> 保存到云端</button>
+      </div>
+    </section>
+
+    <!-- ============ 我的卡片 ============ -->
+    <section class="page" id="page-mycard">
+      <div class="page-head">
+        <span class="page-head-icon"><svg><use href="#i-card"/></svg></span>
+        <h2>我的卡片</h2>
+        <p>绑定卡片编号与编辑令牌<br>即可在任何设备上管理你的主页</p>
+      </div>
+
+      <div class="edit-card">
+        <div class="form-group">
+          <label for="cardIdInput">卡片编号</label>
+          <input type="text" id="cardIdInput" placeholder="例如 0024" maxlength="12">
+        </div>
+        <div class="form-group">
+          <label for="cardTokenInput">编辑令牌</label>
+          <input type="password" id="cardTokenInput" placeholder="卡片持有者令牌">
+        </div>
+        <button class="btn btn-primary btn-lg" id="btnBindCard"><svg><use href="#i-lock"/></svg> 绑定卡片</button>
+      </div>
+
+      <div class="demo-hint">
+        <div class="demo-hint-title">🎁 Demo 体验卡片</div>
+        <p>以下卡片已开放编辑权限，可直接绑定体验：</p>
+        <div class="demo-card-list" id="demoCardList"></div>
+      </div>
+
+      <div class="section" id="myCardsSection">
+        <div class="section-head"><span class="section-bar"></span><h3>已绑定的卡片</h3></div>
+        <div class="bound-list" id="boundList"></div>
+      </div>
+
+      <div class="nfc-guide">
+        <div class="nfc-guide-title"><svg><use href="#i-card"/></svg> 如何写卡</div>
+        <p>用安卓手机安装「NFC Tools」，写入网址：<code id="guideUrl">https://你的域名/?id=0024</code>，把编号换成你的卡片编号即可。</p>
+      </div>
+    </section>
+
+    <!-- ============ 弹窗 ============ -->
+    <div class="modal" id="modalHello">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <button class="sheet-close" data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+        <div class="sheet-icon"><svg><use href="#i-hand"/></svg></div>
+        <h3>打个招呼吧</h3>
+        <p>给 TA 留一句话，让相遇更有温度</p>
+        <textarea id="helloMessage" rows="3" placeholder="嗨！我是xxx，很高兴认识你~" maxlength="120"></textarea>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" data-close>取消</button>
+          <button class="btn btn-primary" id="btnSendHello">发送消息</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="modalBottle">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <button class="sheet-close" data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+        <div class="sheet-icon"><svg><use href="#i-bottle"/></svg></div>
+        <h3>写下你的漂流瓶</h3>
+        <p>此刻想对陌生的你说什么？</p>
+        <textarea id="bottleText" rows="4" placeholder="今天在漫展遇到了超开心的事！..." maxlength="200"></textarea>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" data-close>取消</button>
+          <button class="btn btn-primary" id="btnSendBottle">丢出去</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"><span class="toast-icon"></span><span class="toast-text"></span></div>
+
+  </main>
+
+  <!-- 底部导航 -->
+  <nav id="bottomNav">
+    <button class="nav-item active" data-page="profile"><svg><use href="#i-user"/></svg><span>主页</span></button>
+    <button class="nav-item" data-page="bottle"><svg><use href="#i-bottle"/></svg><span>漂流瓶</span></button>
+    <button class="nav-item" data-page="answers"><svg><use href="#i-book"/></svg><span>答案之书</span></button>
+    <button class="nav-item" data-page="meet"><svg><use href="#i-meet"/></svg><span>遇见</span></button>
+  </nav>
+
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
